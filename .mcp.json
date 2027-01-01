@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "tomako": {
+      "type": "http",
+      "url": "https://tomako.ai/api/mcp"
+    }
+  }
+}
