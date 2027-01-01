@@ -61,6 +61,12 @@ Use a Tomako account with an existing product. In an MCP client supporting Strea
 
 Ask “Which Tomako product is connected, and who is it for?” Compare the result with your product profile. To save a draft, ask “Save this brief to Tomako.” Check the document in Tomako. Only documents created through this connection can be read back through it.
 
+## VS Code with GitHub Copilot
+
+[Add Tomako to VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522tomako%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Ftomako.ai%252Fapi%252Fmcp%2522%257D). Review the server address (`https://tomako.ai/api/mcp`) in VS Code and confirm the installation. Start the server and sign in on tomako.ai. Check the selected product and permissions before connecting. For a connection check, keep optional permissions and methods off, then ask Copilot to call only `tomako_connection`.
+
+This link opens the [VS Code installation prompt](https://code.visualstudio.com/api/extension-guides/ai/mcp). It does not grant access to Tomako.
+
 ## OpenCode
 
 For OpenCode 1.19.6, merge this entry into your existing `opencode.jsonc`. Preserve any other servers. The public client ID lets this version start sign-in without dynamic client registration. It is not a secret.
