@@ -37,6 +37,20 @@ If the CLI reports that the domain resolves to a private or reserved address, sw
 
 Ask “Use Tomako to draft a launch brief for the connected product. Keep it in this chat.” With no account connected, supply your own notes for a local draft. A local draft has no access to your Tomako workspace.
 
+## Mistral Vibe
+
+1. In [Mistral Studio](https://console.mistral.ai/connectors), open **New connector → Add custom connector**. Choose **MCP**, enter `https://tomako.ai/api/mcp` and use the title **Tomako**.
+2. In **Advanced OAuth Settings**, choose **Authorization Code - Custom credentials**. Paste the following public URL into **Client ID**. Leave **Client Secret** empty. Keep **PKCE (S256)** enabled and select the `mcp` scope.
+
+   ```text
+   https://raw.githubusercontent.com/TomakoAI/tomako-agent-plugin/main/oauth/mistral.json
+   ```
+
+3. Check that **Redirect URI** is `https://callback.mistral.ai/v1/integrations_auth/oauth2_callback`. Click **Create and connect**. On tomako.ai, select your product. For a connection check, clear every optional permission and method before allowing access.
+4. In the same workspace, find **Tomako** under [Connected](https://chat.mistral.ai/connections). In a new Vibe chat, ask “Use Tomako to check the connection status with tomako_connection. Return only the status and granted capabilities.” With no optional permissions, expect `ACTIVE` and `integration.status` only.
+
+If Studio reports a missing registration endpoint, check the OAuth flow and Client ID in step 2. The standalone Studio Debugger uses a different callback. Use **Create and connect** in the connector form for this setup.
+
 ## Connect in other clients
 
 Use a Tomako account with an existing product. In an MCP client supporting Streamable HTTP and OAuth client ID metadata documents (CIMD), add `https://tomako.ai/api/mcp`. Sign in on tomako.ai, select the intended product and choose basic access. Never paste credentials into a prompt. Client authentication support varies. If sign-in fails, leave the workspace disconnected.
