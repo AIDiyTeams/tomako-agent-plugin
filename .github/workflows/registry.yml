@@ -21,7 +21,7 @@ jobs:
           cat > server.json <<'SERVER_JSON'
           {
             "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-            "name": "io.github.aidiyteams/tomako",
+            "name": "io.github.AIDiyTeams/tomako",
             "title": "Tomako",
             "description": "AI CMO that finds growth opportunities and does the work",
             "version": "1.0.0",
