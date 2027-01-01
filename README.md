@@ -84,6 +84,10 @@ Run `opencode mcp list` and look for `tomako` with `needs authentication`. Then 
 
 The steps above were verified through the consent screen on 1.19.6. OpenCode V2 uses a [different configuration layout](https://opencode.ai/docs/mcp-servers/).
 
+## Cline
+
+[Connect Tomako in Cline CLI](./llms-install.md). Use the public client ID in the guide so Cline can start OAuth without dynamic client registration.
+
 ## Other install options
 
 [Direct installation for Codex CLI and Antigravity CLI](https://github.com/TomakoAI/tomako-agent-plugin/tree/install-v1#install-directly) includes both the brief skill and the remote MCP configuration. Sign-in is separate.
