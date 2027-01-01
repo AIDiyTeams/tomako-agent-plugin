@@ -1,11 +1,34 @@
 # Tomako
 
-Tomako is an AI CMO for software founders and small teams. It finds growth opportunities in SEO, GEO, social and creator outreach, then does the work.
+Tomako is your AI CMO — an all-in-one AI agent built specifically for marketing and growth.
+
+Tomako understands your product, audience, and business goals. It continuously monitors your market, competitors, and social conversations to proactively discover your next high-value growth opportunity, prioritize what matters most, and execute it for you.
+
+With 100+ marketing and growth tools built in, Tomako brings everything you need into one place. From market research, competitor analysis, and social media intelligence to image and video generation, content creation, SEO, GEO, creator outreach, and lead generation.
+
+Whatever your marketing task, Tomako has the specialized expertise and tools to get it done.
+
+## What this integration does
+
+Connect a product from your Tomako workspace. Ask your assistant to use the product’s audience and positioning to draft a launch brief. Review it in chat and save it to Tomako only if you choose. Only documents created through this connection can be read back through it.
+
+<details>
+<summary>中文介绍</summary>
+
+Tomako 是你的 AI CMO，一款专为营销与增长打造的全能 AI Agent。
+
+Tomako 会深入了解你的产品、目标用户和业务目标，持续关注市场变化、竞品动态和社交媒体上的用户需求，主动为你找到下一步最有价值的增长机会，判断什么值得优先做，并帮你执行落地。
+
+内置 100 多个营销与增长工具，从市场调研、竞品分析、数据查询、社媒洞察，到图片生成、视频制作、内容创作、SEO、GEO、达人合作和潜在客户挖掘，增长所需的各种能力，一个 Tomako 就能搞定。
+
+无论你有什么营销任务，Tomako 都能凭借专业的营销能力和丰富的工具帮你完成。
+
+</details>
 
 ## Gemini CLI
 
 1. Install with `gemini extensions install https://github.com/TomakoAI/tomako-agent-plugin`. Review the requested permissions. If you already have version 1.0.0, use `gemini extensions update tomako` and accept the new server if prompted.
-2. Start a new Gemini CLI session. Version 1.1.1 includes the brief skill and the Tomako MCP server. No manual server settings are needed. If prompted to connect, run `/mcp auth tomako` in Gemini CLI. Sign in on tomako.ai, select a product and review the access request. The sign-in callback returns to localhost on this computer.
+2. Start a new Gemini CLI session. Version 1.1.2 includes the brief skill and the Tomako MCP server. No manual server settings are needed. If prompted to connect, run `/mcp auth tomako` in Gemini CLI. Sign in on tomako.ai, select a product and review the access request. The sign-in callback returns to localhost on this computer.
 3. Use `/mcp list` to check the connection, then ask “Which Tomako product is connected?” If you previously added a server named tomako yourself, check which configuration is active before connecting.
 
 If the CLI reports that the domain resolves to a private or reserved address, switch to a network that resolves public domains normally. Keep the CLI’s network protections enabled.

@@ -1,7 +1,7 @@
 {
   "name": "tomako",
-  "version": "1.1.1",
-  "description": "Tomako is an AI CMO for software founders and small teams. It finds growth opportunities in SEO, GEO, social and creator outreach, then does the work.",
+  "version": "1.1.2",
+  "description": "Tomako is an all-in-one AI marketing agent that proactively discovers your next growth opportunity and executes it for you, with 100+ built-in marketing tools.",
   "mcpServers": {
     "tomako": {
       "httpUrl": "https://tomako.ai/api/mcp",
