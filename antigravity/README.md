@@ -1,6 +1,16 @@
 # Tomako
 
-Tomako is an AI CMO for software founders and small teams. It finds growth opportunities in SEO, GEO, social and creator outreach, then does the work.
+Tomako is your AI CMO — an all-in-one AI agent built specifically for marketing and growth.
+
+Tomako understands your product, audience, and business goals. It continuously monitors your market, competitors, and social conversations to proactively discover your next high-value growth opportunity, prioritize what matters most, and execute it for you.
+
+With 100+ marketing and growth tools built in, Tomako brings everything you need into one place. From market research, competitor analysis, and social media intelligence to image and video generation, content creation, SEO, GEO, creator outreach, and lead generation.
+
+Whatever your marketing task, Tomako has the specialized expertise and tools to get it done.
+
+## What this integration does
+
+Connect a product from your Tomako workspace. Ask your assistant to use the product’s audience and positioning to draft a launch brief. Review it in chat and save it to Tomako only if you choose. Only documents created through this connection can be read back through it.
 
 ## Try a product brief
 

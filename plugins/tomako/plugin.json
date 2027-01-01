@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "tomako",
-  "version": "1.0.0",
-  "description": "Tomako is an AI CMO for software founders and small teams. It finds growth opportunities in SEO, GEO, social and creator outreach, then does the work.",
+  "version": "1.0.1",
+  "description": "Tomako is an all-in-one AI marketing agent that proactively discovers your next growth opportunity and executes it for you, with 100+ built-in marketing tools.",
   "author": {
     "name": "Mindful Go LLC",
     "email": "support@tomako.ai",
@@ -10,16 +10,18 @@
   },
   "homepage": "https://tomako.ai",
   "keywords": [
+    "AI Marketing Agent",
     "AI CMO",
-    "growth opportunities",
-    "AI marketing agent"
+    "Growth Opportunities",
+    "Marketing Intelligence",
+    "Content Creation"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Tomako",
-        "shortDescription": "AI CMO",
-        "longDescription": "Tomako is an AI CMO for software founders and small teams. It finds growth opportunities in SEO, GEO, social and creator outreach, then does the work.",
+        "shortDescription": "AI Marketing Agent",
+        "longDescription": "Tomako is your AI CMO — an all-in-one AI agent built specifically for marketing and growth.\n\nTomako understands your product, audience, and business goals. It continuously monitors your market, competitors, and social conversations to proactively discover your next high-value growth opportunity, prioritize what matters most, and execute it for you.\n\nWith 100+ marketing and growth tools built in, Tomako brings everything you need into one place. From market research, competitor analysis, and social media intelligence to image and video generation, content creation, SEO, GEO, creator outreach, and lead generation.\n\nWhatever your marketing task, Tomako has the specialized expertise and tools to get it done.\n\nConnect a product from your Tomako workspace. Ask your assistant to use the product’s audience and positioning to draft a launch brief. Review it in chat and save it to Tomako only if you choose.",
         "developerName": "Mindful Go LLC",
         "category": "Business & Operations",
         "capabilities": [
