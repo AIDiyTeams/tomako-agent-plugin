@@ -9,7 +9,7 @@ These are direct installs from Tomako. Installation alone does not sign you in o
 ### Codex CLI
 
 ```sh
-codex plugin marketplace add AIDiyTeams/tomako-agent-plugin@install-v1
+codex plugin marketplace add TomakoAI/tomako-agent-plugin@install-v1
 codex plugin add tomako@tomako-direct
 ```
 
@@ -18,7 +18,7 @@ Open the Tomako plugin in Codex and check that the skill and MCP server are list
 ### Antigravity CLI
 
 ```sh
-git clone --single-branch --branch install-v1 https://github.com/AIDiyTeams/tomako-agent-plugin.git tomako-install
+git clone --single-branch --branch install-v1 https://github.com/TomakoAI/tomako-agent-plugin.git tomako-install
 agy plugin validate --strict ./tomako-install/antigravity
 agy plugin install ./tomako-install/antigravity
 ```
