@@ -1,0 +1,9 @@
+{
+  "client_id": "https://raw.githubusercontent.com/TomakoAI/tomako-agent-plugin/main/oauth/mistral.json",
+  "client_name": "Tomako for Mistral",
+  "client_uri": "https://github.com/TomakoAI/tomako-agent-plugin",
+  "redirect_uris": ["https://callback.mistral.ai/v1/integrations_auth/oauth2_callback"],
+  "grant_types": ["authorization_code", "refresh_token"],
+  "response_types": ["code"],
+  "token_endpoint_auth_method": "none"
+}
