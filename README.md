@@ -1,3 +1,5 @@
+<img src="./assets/tomako.svg" width="72" height="72" alt="Tomako">
+
 # Tomako
 
 Tomako is your AI CMO — an all-in-one AI agent built specifically for marketing and growth.
@@ -58,6 +60,29 @@ Use a Tomako account with an existing product. In an MCP client supporting Strea
 [Add the MCP server to Kiro](https://kiro.dev/launch/mcp/add?name=tomako&config=%7B%22url%22%3A%22https%3A%2F%2Ftomako.ai%2Fapi%2Fmcp%22%7D). Verify the destination and sign in if supported.
 
 Ask “Which Tomako product is connected, and who is it for?” Compare the result with your product profile. To save a draft, ask “Save this brief to Tomako.” Check the document in Tomako. Only documents created through this connection can be read back through it.
+
+## OpenCode
+
+For OpenCode 1.19.6, merge this entry into your existing `opencode.jsonc`. Preserve any other servers. The public client ID lets this version start sign-in without dynamic client registration. It is not a secret.
+
+```json
+{
+  "mcp": {
+    "tomako": {
+      "type": "remote",
+      "url": "https://tomako.ai/api/mcp",
+      "oauth": {
+        "clientId": "https://opencode.ai/oauth/opencode/client.json",
+        "scope": "mcp"
+      }
+    }
+  }
+}
+```
+
+Run `opencode mcp list` and look for `tomako` with `needs authentication`. Then run `opencode mcp auth tomako`. On tomako.ai, confirm that the client is OpenCode. Choose one product and review the permissions. For a connection check only, clear all optional permissions before approving. Ask OpenCode to call only `tomako_connection` and report the status.
+
+The steps above were verified through the consent screen on 1.19.6. OpenCode V2 uses a [different configuration layout](https://opencode.ai/docs/mcp-servers/).
 
 ## Other install options
 
