@@ -35,6 +35,18 @@ Tomako 会深入了解你的产品、目标用户和业务目标，持续关注�
 
 If the CLI reports that the domain resolves to a private or reserved address, switch to a network that resolves public domains normally. Keep the CLI’s network protections enabled.
 
+## Qwen Code
+
+1. Run `qwen extensions install https://github.com/TomakoAI/tomako-agent-plugin`. Review the installation prompt. The native extension includes the brief skill and the remote MCP server.
+2. Run `qwen extensions list` and check for `tomako-brief` and the `tomako` server. Open `/mcp` in an interactive Qwen Code session to authenticate. The public client ID ends in `/oauth/qwen-code.json`. Check that you are connecting Qwen Code to the intended product. If it says Gemini CLI, update the extension before authorizing.
+3. To verify connectivity without granting product access, follow [Check the connection only](#check-the-connection-only).
+
+## Check the connection only
+
+Review the selected product. If permissions are collapsed, open the access summary. Choose **Check connection only** if available, or clear all optional permissions and methods. Verify the selection before approving. Ask the client to call only `tomako_connection` and return the status and granted capabilities. Expect `ACTIVE` and only `integration.status`. Stop if other capabilities are granted.
+
+Basic access can read product information, create and read documents for this connection, check image pricing and progress, and view the credit balance. It is broader than a connection check. Available MCP tools depend on the selected product and the permissions you grant. Review credit-consuming actions separately.
+
 ## Try a product brief
 
 Ask “Use Tomako to draft a launch brief for the connected product. Keep it in this chat.” With no account connected, supply your own notes for a local draft. A local draft has no access to your Tomako workspace.
