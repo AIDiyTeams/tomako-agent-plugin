@@ -1,0 +1,56 @@
+name: Gemini CLI installation and sign-in check
+on:
+  push:
+    branches: [verify-gemini-1-1]
+permissions: {}
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Install from the public extension URL
+        run: |
+          set -euo pipefail
+          npm install --ignore-scripts --no-audit --no-fund @google/gemini-cli@0.74.1
+          node_modules/.bin/gemini extensions install https://github.com/AIDiyTeams/tomako-agent-plugin --consent
+          node_modules/.bin/gemini extensions list
+          node_modules/.bin/gemini mcp list
+      - name: Check the CLI OAuth provider up to the consent screen
+        run: |
+          set -euo pipefail
+          cat > verify.mjs <<'JS'
+          import {readFileSync, readdirSync} from 'node:fs';
+          import {execFileSync} from 'node:child_process';
+          import {strict as assert} from 'node:assert';
+          const bundle = './node_modules/@google/gemini-cli/bundle/';
+          const mod = readdirSync(bundle).find(s=>/^core-.*\.js$/.test(s));
+          const {MCPOAuthProvider, MCPOAuthTokenStorage, coreEvents} = await import(bundle+mod);
+          const config = JSON.parse(readFileSync(process.env.HOME+'/.gemini/extensions/tomako/gemini-extension.json'));
+          assert.equal(config.version, '1.1.0');
+          const {httpUrl, oauth} = config.mcpServers.tomako;
+          assert.equal(httpUrl, 'https://tomako.ai/api/mcp');
+          coreEvents.on('user-feedback', ({message})=>{
+            const found = message.match(/https:\/\/tomako\.ai\/api\/oauth\/authorize\?[^\s]+/);
+            if (!found) return;
+            const u = new URL(found[0]);
+            const params = u.searchParams;
+            assert.equal(params.get('client_id'), oauth.clientId);
+            assert.equal(params.get('resource'), httpUrl);
+            assert.equal(params.get('scope'), 'mcp');
+            assert.equal(params.get('code_challenge_method'), 'S256');
+            const callback = new URL(params.get('redirect_uri'));
+            assert.equal(callback.hostname, 'localhost');
+            assert.equal(callback.pathname, '/oauth/callback');
+            const dest = execFileSync('curl',['-sS','--max-time','20','-o','/dev/null','-w','%{redirect_url}',u.href],{encoding:'utf8'});
+            const screen = new URL(dest);
+            assert.equal(screen.origin, 'https://tomako.ai');
+            assert.equal(screen.pathname, '/oauth/consent');
+            assert.ok(screen.searchParams.has('request'));
+            assert.ok(!screen.searchParams.has('error'));
+            console.log('Gemini CLI generated an OAuth request accepted by Tomako. No account was authorized.');
+            process.exit(0);
+          });
+          await new MCPOAuthProvider(new MCPOAuthTokenStorage()).authenticate('tomako',oauth,httpUrl);
+          process.exit(1);
+          JS
+          printf 'y\n' | timeout 80 node verify.mjs
