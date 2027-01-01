@@ -31,25 +31,25 @@ Tomako 会深入了解你的产品、目标用户和业务目标，持续关注�
 
 1. Install with `gemini extensions install https://github.com/TomakoAI/tomako-agent-plugin`. Review the requested permissions. If you already have version 1.0.0, use `gemini extensions update tomako` and accept the new server if prompted.
 2. Start a new Gemini CLI session. Version 1.1.2 includes the brief skill and the Tomako MCP server. No manual server settings are needed. If prompted to connect, run `/mcp auth tomako` in Gemini CLI. Sign in on tomako.ai, select a product and review the access request. The sign-in callback returns to localhost on this computer.
-3. Use `/mcp list` to check the connection, then ask “Which Tomako product is connected?” If you previously added a server named tomako yourself, check which configuration is active before connecting.
+3. Use `/mcp list` to check server status. For a status-only test, follow [Check the connection only](#check-the-connection-only). If you previously added a server named tomako yourself, check which configuration is active before connecting.
 
 If the CLI reports that the domain resolves to a private or reserved address, switch to a network that resolves public domains normally. Keep the CLI’s network protections enabled.
 
 ## Qwen Code
 
 1. Run `qwen extensions install https://github.com/TomakoAI/tomako-agent-plugin`. Review the installation prompt. The native extension includes the brief skill and the remote MCP server.
-2. Run `qwen extensions list` and check for `tomako-brief` and the `tomako` server. Open `/mcp` in an interactive Qwen Code session to authenticate. The public client ID ends in `/oauth/qwen-code.json`. Check that you are connecting Qwen Code to the intended product. If it says Gemini CLI, update the extension before authorizing.
+2. Run `qwen extensions list` and check for `tomako-brief` and the `tomako` server. Open `/mcp` in an interactive Qwen Code session to authenticate. The public client ID ends in `/oauth/qwen-code.json`. Check that you are connecting Qwen Code to the intended product. If it says Gemini CLI, cancel the request, run `qwen extensions update tomako`, review the update and reconnect.
 3. To verify connectivity without granting product access, follow [Check the connection only](#check-the-connection-only).
 
 ## Check the connection only
 
-Review the selected product. If permissions are collapsed, open the access summary. Choose **Check connection only** if available, or clear all optional permissions and methods. Verify the selection before approving. Ask the client to call only `tomako_connection` and return the status and granted capabilities. Expect `ACTIVE` and only `integration.status`. Stop if other capabilities are granted.
+On tomako.ai, check the client, account and selected product. If permissions are collapsed, open the access summary to see these details. Choose **Check connection only** if available, or clear all optional permissions and methods. Verify the selection before approving. Ask the client to call only `tomako_connection` and return the status and granted capabilities. Expect `ACTIVE` and only `integration.status`. A status-only check does not return product details. If you granted broader access than intended, disconnect in Tomako settings and reconnect with the intended permissions.
 
 Basic access can read product information, create and read documents for this connection, check image pricing and progress, and view the credit balance. It is broader than a connection check. Available MCP tools depend on the selected product and the permissions you grant. Review credit-consuming actions separately.
 
 ## Try a product brief
 
-Ask “Use Tomako to draft a launch brief for the connected product. Keep it in this chat.” With no account connected, supply your own notes for a local draft. A local draft has no access to your Tomako workspace.
+With product-read permission, ask “Use Tomako to draft a launch brief for the connected product. Keep it in this chat.” With no account connected, supply your own notes for a local draft. A local draft has no access to your Tomako workspace.
 
 ## Mistral Vibe
 
@@ -60,22 +60,22 @@ Ask “Use Tomako to draft a launch brief for the connected product. Keep it in 
    https://raw.githubusercontent.com/TomakoAI/tomako-agent-plugin/main/oauth/mistral.json
    ```
 
-3. Check that **Redirect URI** is `https://callback.mistral.ai/v1/integrations_auth/oauth2_callback`. Click **Create and connect**. On tomako.ai, select your product. For a connection check, clear every optional permission and method before allowing access.
+3. Check that **Redirect URI** is `https://callback.mistral.ai/v1/integrations_auth/oauth2_callback`. Click **Create and connect**. On tomako.ai, select your product. For a connection check, follow [Check the connection only](#check-the-connection-only) before allowing access.
 4. In the same workspace, find **Tomako** under [Connected](https://chat.mistral.ai/connections). In a new Vibe chat, ask “Use Tomako to check the connection status with tomako_connection. Return only the status and granted capabilities.” With no optional permissions, expect `ACTIVE` and `integration.status` only.
 
 If Studio reports a missing registration endpoint, check the OAuth flow and Client ID in step 2. The standalone Studio Debugger uses a different callback. Use **Create and connect** in the connector form for this setup.
 
 ## Connect in other clients
 
-Use a Tomako account with an existing product. In an MCP client supporting Streamable HTTP and OAuth client ID metadata documents (CIMD), add `https://tomako.ai/api/mcp`. Sign in on tomako.ai, select the intended product and choose basic access. Never paste credentials into a prompt. Client authentication support varies. If sign-in fails, leave the workspace disconnected.
+Use a Tomako account with an existing product. In an MCP client supporting Streamable HTTP and OAuth client ID metadata documents (CIMD), add `https://tomako.ai/api/mcp`. Sign in on tomako.ai, select the intended product and review the permissions needed for your task. Never paste credentials into a prompt. Client authentication support varies. If sign-in fails, leave the workspace disconnected.
 
-[Add the MCP server to Kiro](https://kiro.dev/launch/mcp/add?name=tomako&config=%7B%22url%22%3A%22https%3A%2F%2Ftomako.ai%2Fapi%2Fmcp%22%7D). Verify the destination and sign in if supported.
+[Add the MCP server to Kiro](https://kiro.dev/launch/mcp/add?name=tomako&config=%7B%22url%22%3A%22https%3A%2F%2Ftomako.ai%2Fapi%2Fmcp%22%7D). Verify the destination and sign in if supported. For a status-only test, follow [Check the connection only](#check-the-connection-only).
 
-Ask “Which Tomako product is connected, and who is it for?” Compare the result with your product profile. To save a draft, ask “Save this brief to Tomako.” Check the document in Tomako. Only documents created through this connection can be read back through it.
+For a product brief, grant product-read access and ask “Who is this product for? Draft a brief in chat.” To save it, grant document creation access and ask “Save this brief to Tomako.” Only documents created through this connection can be read back through it.
 
 ## VS Code with GitHub Copilot
 
-[Add Tomako to VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522tomako%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Ftomako.ai%252Fapi%252Fmcp%2522%257D). Review the server address (`https://tomako.ai/api/mcp`) in VS Code and confirm the installation. Start the server and sign in on tomako.ai. Check the selected product and permissions before connecting. For a connection check, keep optional permissions and methods off, then ask Copilot to call only `tomako_connection`.
+[Add Tomako to VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522tomako%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Ftomako.ai%252Fapi%252Fmcp%2522%257D). Review the server address (`https://tomako.ai/api/mcp`) in VS Code and confirm the installation. Start the server and sign in on tomako.ai. Check the selected product and permissions before connecting. For a status-only test, follow [Check the connection only](#check-the-connection-only).
 
 This link opens the [VS Code installation prompt](https://code.visualstudio.com/api/extension-guides/ai/mcp). It does not grant access to Tomako.
 
@@ -98,7 +98,7 @@ For OpenCode 1.19.6, merge this entry into your existing `opencode.jsonc`. Prese
 }
 ```
 
-Run `opencode mcp list` and look for `tomako` with `needs authentication`. Then run `opencode mcp auth tomako`. On tomako.ai, confirm that the client is OpenCode. Choose one product and review the permissions. For a connection check only, clear all optional permissions before approving. Ask OpenCode to call only `tomako_connection` and report the status.
+Run `opencode mcp list` and look for `tomako` with `needs authentication`. Then run `opencode mcp auth tomako`. On tomako.ai, confirm that the client is OpenCode. Choose one product and review the permissions. For a connection check only, turn off all optional permissions and methods before approving. Ask OpenCode to call only `tomako_connection` and report the status.
 
 The steps above were verified through the consent screen on 1.19.6. OpenCode V2 uses a [different configuration layout](https://opencode.ai/docs/mcp-servers/).
 
