@@ -4,8 +4,8 @@ Tomako is an AI CMO for software founders and small teams. It finds growth oppor
 
 ## Gemini CLI
 
-1. Install with `gemini extensions install https://github.com/AIDiyTeams/tomako-agent-plugin`. Review the requested permissions. If you already have version 1.0.0, use `gemini extensions update tomako` and accept the new server if prompted.
-2. Start a new Gemini CLI session. Version 1.1.0 includes the brief skill and the Tomako MCP server. No manual server settings are needed. If prompted to connect, run `/mcp auth tomako` in Gemini CLI. Sign in on tomako.ai, select a product and review the access request. The sign-in callback returns to localhost on this computer.
+1. Install with `gemini extensions install https://github.com/TomakoAI/tomako-agent-plugin`. Review the requested permissions. If you already have version 1.0.0, use `gemini extensions update tomako` and accept the new server if prompted.
+2. Start a new Gemini CLI session. Version 1.1.1 includes the brief skill and the Tomako MCP server. No manual server settings are needed. If prompted to connect, run `/mcp auth tomako` in Gemini CLI. Sign in on tomako.ai, select a product and review the access request. The sign-in callback returns to localhost on this computer.
 3. Use `/mcp list` to check the connection, then ask “Which Tomako product is connected?” If you previously added a server named tomako yourself, check which configuration is active before connecting.
 
 If the CLI reports that the domain resolves to a private or reserved address, switch to a network that resolves public domains normally. Keep the CLI’s network protections enabled.
@@ -24,7 +24,7 @@ Ask “Which Tomako product is connected, and who is it for?” Compare the resu
 
 ## Other install options
 
-[Direct installation for Codex CLI and Antigravity CLI](https://github.com/AIDiyTeams/tomako-agent-plugin/tree/install-v1#install-directly) includes both the brief skill and the remote MCP configuration. Sign-in is separate.
+[Direct installation for Codex CLI and Antigravity CLI](https://github.com/TomakoAI/tomako-agent-plugin/tree/install-v1#install-directly) includes both the brief skill and the remote MCP configuration. Sign-in is separate.
 
 For other skill clients, install `skills/tomako-brief` following the client’s documentation. A standalone skill does not connect the MCP server.
 
