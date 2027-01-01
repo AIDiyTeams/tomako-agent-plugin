@@ -1,0 +1,20 @@
+{
+  "name": "tomako-direct",
+  "interface": {
+    "displayName": "Tomako"
+  },
+  "plugins": [
+    {
+      "name": "tomako",
+      "source": {
+        "source": "local",
+        "path": "./plugins/tomako"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

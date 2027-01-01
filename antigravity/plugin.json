@@ -1,0 +1,17 @@
+{
+  "name": "tomako",
+  "version": "1.0.0",
+  "description": "Tomako is an AI CMO for software founders and small teams. It finds growth opportunities in SEO, GEO, social and creator outreach, then does the work.",
+  "author": {
+    "name": "Mindful Go LLC",
+    "url": "https://tomako.ai"
+  },
+  "homepage": "https://tomako.ai",
+  "displayName": "Tomako",
+  "logo": "assets/tomako.svg",
+  "suggestedPrompts": [
+    "Which product is connected to Tomako?",
+    "Draft a launch brief using my Tomako product profile. Keep it in this chat.",
+    "Summarize the audience in my Tomako profile."
+  ]
+}
