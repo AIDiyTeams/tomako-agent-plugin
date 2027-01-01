@@ -16,6 +16,8 @@ Ask “Which Tomako product is connected, and who is it for?” Compare the resu
 
 ## Install the skill
 
+[Direct installation for Codex CLI and Antigravity CLI](https://github.com/AIDiyTeams/tomako-agent-plugin/tree/install-v1#install-directly) includes both the brief skill and the remote MCP configuration. Sign-in is separate.
+
 In Gemini CLI, run `gemini extensions install https://github.com/AIDiyTeams/tomako-agent-plugin` and inspect the requested files. This installs the brief skill only. To access the workspace, configure a compatible MCP client separately. For other skill clients, install `skills/tomako-brief` following the client's skill documentation.
 
 ## Data and access
