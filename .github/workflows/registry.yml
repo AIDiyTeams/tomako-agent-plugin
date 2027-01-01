@@ -1,4 +1,4 @@
-name: Register Tomako 1.0.0 in the MCP Registry
+name: Register Tomako 1.0.1 in the MCP Registry
 on:
   push:
     branches: [registry-tomako-v1]
@@ -7,7 +7,7 @@ permissions:
   id-token: write
 jobs:
   register:
-    if: github.repository == 'AIDiyTeams/tomako-agent-plugin'
+    if: github.repository == 'TomakoAI/tomako-agent-plugin'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -21,17 +21,17 @@ jobs:
           cat > server.json <<'SERVER_JSON'
           {
             "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-            "name": "io.github.AIDiyTeams/tomako",
+            "name": "io.github.TomakoAI/tomako",
             "title": "Tomako",
-            "description": "AI CMO that finds growth opportunities and does the work",
-            "version": "1.0.0",
+            "description": "Your AI CMO. 100+ marketing tools. Always finding and executing your next growth opportunity.",
+            "version": "1.0.1",
             "websiteUrl": "https://tomako.ai",
             "repository": {
-              "url": "https://github.com/AIDiyTeams/tomako-agent-plugin",
+              "url": "https://github.com/TomakoAI/tomako-agent-plugin",
               "source": "github"
             },
             "icons": [
-              {"src":"https://raw.githubusercontent.com/AIDiyTeams/tomako-agent-plugin/1cc44edb802474ef5e67b83b72cae78fab617d5d/assets/tomako.svg","mimeType":"image/svg+xml","sizes":["512x512"]}
+              {"src":"https://raw.githubusercontent.com/TomakoAI/tomako-agent-plugin/0f3c24963f1028b57cf33130b27e744218de10a8/assets/tomako.svg","mimeType":"image/svg+xml","sizes":["512x512"]}
             ],
             "remotes": [
               {"type":"streamable-http","url":"https://tomako.ai/api/mcp"}
